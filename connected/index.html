@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>TikTok connection</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1c1e);--ink:light-dark(#1c1c1e,#f5f5f7);--mut:light-dark(#55555b,#b4b4ba);--rule:light-dark(#d9d9de,#3a3a3e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif;overflow-x:clip}
+header{background:#1c1c1e;color:#f5f5f7;padding:36px max(5vw,16px);border-bottom:1px solid var(--rule)}
+header p{margin:0 0 8px;font-weight:700;color:#4ade80}h1{margin:0;font-size:clamp(32px,6vw,48px);line-height:1.05}
+main{padding:28px max(5vw,16px) 64px;max-width:calc(68ch + 10vw)}
+h2{font-size:21px;line-height:1.25;margin:32px 0 6px}p,ul{margin:0 0 12px}ul{padding-left:22px}
+.d{color:var(--mut)}a{color:inherit;overflow-wrap:anywhere}
+.b{display:inline-block;background:#22c55e;color:#08240f;font:700 17px "Segoe UI",system-ui,sans-serif;padding:13px 22px;border:0;border-radius:8px;text-decoration:none;cursor:pointer}
+textarea{width:100%;font:16px/1.4 ui-monospace,Consolas,monospace;padding:12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}</style></head><body>
+<header><p>Thrift Chik Shoes</p><h1>TikTok connection</h1></header>
+<main><p id="m">Open this page from the Connect TikTok account button in the Thrift Chik app.</p>
+<div id="w" hidden><textarea id="u" rows="5" readonly aria-label="Address to copy"></textarea><p style="margin-top:12px"><button class="b" id="c">Copy address</button></p></div>
+<script>{
+const q=new URLSearchParams(location.search),$=i=>document.getElementById(i);
+if(q.get('code')||q.get('auth_code')){$('m').textContent='Copy this address, paste it into the TikTok tab of the Thrift Chik app, then tap Save. It works once and expires quickly, so do not share it.';$('u').value=location.href;$('w').hidden=false;
+$('c').onclick=async()=>{try{await navigator.clipboard.writeText($('u').value);$('c').textContent='Copied'}catch(e){$('u').select()}}}
+else if(q.get('error'))$('m').textContent='TikTok did not connect: '+(q.get('error_description')||q.get('error'))+'. Go back to the app and try again.';
+}</script></main></body></html>
